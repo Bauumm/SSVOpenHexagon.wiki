@@ -15,7 +15,7 @@ add `JNIEXPORT` in front of `void ANativeActivity_onCreate` in `_deps/sfml-src/s
 ```c++
 JNIEXPORT void ANativeActivity_onCreate(ANativeActivity* activity, void* savedState, std::size_t savedStateSize)
 ```
-then run `make` (and delete _deps if inital things go wrong, otherwise just retry with -j, there are probably some things built in the wrong order)
+then run `make`
 
 4. modify android example
 ```
