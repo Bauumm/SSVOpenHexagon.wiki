@@ -11,13 +11,9 @@ git submodule update --recursive
 cd buildlx
 cmake -DCMAKE_SYSTEM_NAME=Android -DCMAKE_ANDROID_NDK=path/to/ndk -DCMAKE_ANDROID_ARCH_ABI=armeabi-v7a -DCMAKE_ANDROID_STL_TYPE=c++_static -DCMAKE_BUILD_TYPE=Debug -DVRM_PP_INCLUDE_DIR=../extlibs/vrm_pp/include -DSSVUTILS_INCLUDE_DIR=../extlibs/SSVUtils/include -DSSVMENUSYSTEM_INCLUDE_DIR=../extlibs/SSVMenuSystem/include -DSSVSTART_INCLUDE_DIR=../extlibs/SSVStart/include ..
 ```
-
-remove the following code in _deps/sfml-src/cmake/Macros.cmake (line numbers on the left):
-```
-174     # ensure public symbols are hidden by default (exported ones are explicitly marked)
-175     set_target_properties(${target} PROPERTIES
-176                           CXX_VISIBILITY_PRESET hidden
-177                           VISIBILITY_INLINES_HIDDEN YES)
+add `JNIEXPORT` in front of `void ANativeActivity_onCreate` in `_deps/sfml-src/src/SFML/Main/SFMLActivity.cpp` at line 135.
+```c++
+JNIEXPORT void ANativeActivity_onCreate(ANativeActivity* activity, void* savedState, std::size_t savedStateSize)
 ```
 then run `make` (and delete _deps if inital things go wrong, otherwise just retry with -j, there are probably some things built in the wrong order)
 
