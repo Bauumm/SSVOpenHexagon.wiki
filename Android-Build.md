@@ -1,4 +1,4 @@
-1. get android ndk (I used r23b) and sdk, gradle also needs to be installed
+1. get android ndk (I used r25b) and sdk, gradle also needs to be installed
 2. clone
 ```
 git clone https://github.com/Bauumm/SSVOpenHexagon.git --recursive
